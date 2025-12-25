@@ -233,7 +233,7 @@ class TaskDetail {
           <div class="empty-tasks-icon">❌</div>
           <h3>${message}</h3>
           <p>抱歉，无法找到您请求的任务</p>
-          <button class="btn btn-primary" onclick="window.location.href='task-platform.html'">返回任务列表</button>
+          <button class="btn btn-primary" onclick="window.location.href='index.html'">返回任务列表</button>
         </div>
       </div>
     `;
