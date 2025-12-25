@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>任务详情 - 逻纪任务通</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="task-platform.css" />
+    <style>
+      /* 详情页样式 */
+      .task-detail-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 24px;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .detail-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #3498db;
+      }
+
+      .btn-back {
+        padding: 8px 16px;
+        background: #3498db;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .btn-back:hover {
+        background: #2980b9;
+        transform: translateY(-1px);
+      }
+
+      .task-detail-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 16px;
+      }
+
+      .task-detail-price {
+        font-size: 28px;
+        font-weight: 700;
+        color: #e74c3c;
+        margin-bottom: 20px;
+      }
+
+      .task-detail-price span {
+        font-size: 16px;
+        color: #999;
+        font-weight: 400;
+        margin-left: 4px;
+      }
+
+      .detail-section {
+        margin-bottom: 24px;
+      }
+
+      .detail-section h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .detail-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .detail-info-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .detail-info-label {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 4px;
+      }
+
+      .detail-info-value {
+        font-size: 16px;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .detail-description {
+        font-size: 16px;
+        line-height: 1.8;
+        color: #333;
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+      }
+
+      .detail-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .detail-tag {
+        padding: 8px 16px;
+        background: #3498db;
+        color: white;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      /* 任务要求样式 */
+      .task-requirements {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+      }
+
+      .requirements-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .requirements-list li {
+        padding: 8px 0;
+        padding-left: 24px;
+        position: relative;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .requirements-list li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 8px;
+        color: #3498db;
+        font-weight: bold;
+      }
+
+      /* 工作流程样式 */
+      .work-process {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+      }
+
+      .process-step {
+        display: flex;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px dashed #e0e0e0;
+      }
+
+      .process-step:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+      }
+
+      .step-number {
+        width: 36px;
+        height: 36px;
+        background: #3498db;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 16px;
+        flex-shrink: 0;
+      }
+
+      .step-content {
+        flex: 1;
+      }
+
+      .step-content h4 {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 4px;
+      }
+
+      .step-content p {
+        font-size: 14px;
+        color: #666;
+        margin: 0;
+      }
+
+      /* 相关任务样式 */
+      .related-tasks {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+      }
+
+      .related-tasks-placeholder {
+        text-align: center;
+        color: #999;
+        padding: 40px 0;
+      }
+
+      .related-tasks-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .related-task-item {
+        background: white;
+        padding: 16px;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+        transition: all 0.2s;
+      }
+
+      .related-task-item:hover {
+        border-color: #3498db;
+        box-shadow: 0 2px 8px rgba(52, 152, 219, 0.1);
+        transform: translateY(-1px);
+      }
+
+      .related-task-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+      }
+
+      .related-task-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 12px;
+        line-height: 1.4;
+      }
+
+      .related-task-link:hover .related-task-title {
+        color: #3498db;
+      }
+
+      .related-task-meta {
+        display: flex;
+        gap: 16px;
+        font-size: 14px;
+        color: #666;
+      }
+
+      .related-task-price {
+        font-weight: 600;
+        color: #e74c3c;
+      }
+
+      .related-task-category {
+        background: #e3f2fd;
+        color: #3498db;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+      }
+
+      .related-task-bids {
+        color: #999;
+      }
+
+      /* 操作按钮 */
+      .action-buttons {
+        display: flex;
+        gap: 12px;
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .btn {
+        padding: 12px 24px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .btn-primary {
+        background: #3498db;
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background: #2980b9;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+      }
+
+      .btn-secondary {
+        background: #f0f0f0;
+        color: #666;
+      }
+
+      .btn-secondary:hover {
+        background: #e0e0e0;
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <a href="task-platform.html" class="logo-link">
+              <div class="logo-container">
+                <img src="img/逻纪3.png" alt="逻纪logo" class="logo-img" />
+                <!-- <span class="logo-english">LUOJI</span> -->
+                <span class="logo-separator">|</span>
+                <span class="logo-chinese">逻纪任务通</span>
+              </div>
+            </a>
+          </div>
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索任务..." />
+            <button id="searchBtn">搜索</button>
+            <button
+              id="clearSearchBtn"
+              class="clear-search-btn"
+              style="display: none"
+            >
+              ×
+            </button>
+          </div>
+          <nav class="nav">
+            <a href="task-platform.html" class="nav-item">首页</a>
+            <a href="case-study.html" class="nav-item">案例展示</a>
+            <a href="#" class="nav-item">我的任务</a>
+            <a href="login-register.html" class="nav-item">登录</a>
+            <a href="login-register.html" class="nav-item nav-btn">注册</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+      <div class="container">
+        <div class="task-detail-container">
+          <!-- 返回按钮 -->
+          <div class="detail-header">
+            <button
+              class="btn-back"
+              onclick="window.location.href='task-platform.html'"
+            >
+              ← 返回任务列表
+            </button>
+            <div>
+              <button class="btn btn-secondary">收藏任务</button>
+              <button class="btn btn-primary">立即投标</button>
+            </div>
+          </div>
+
+          <!-- 任务标题 -->
+          <h1 class="task-detail-title" id="taskTitle">加载中...</h1>
+
+          <!-- 任务价格 -->
+          <div class="task-detail-price" id="taskPrice">加载中...</div>
+
+          <!-- 任务基本信息 -->
+          <div class="detail-section">
+            <h3>基本信息</h3>
+            <div class="detail-info">
+              <div class="detail-info-item">
+                <span class="detail-info-label">任务分类</span>
+                <span class="detail-info-value" id="taskCategory"
+                  >加载中...</span
+                >
+              </div>
+              <div class="detail-info-item">
+                <span class="detail-info-label">发布时间</span>
+                <span class="detail-info-value" id="taskTime">加载中...</span>
+              </div>
+              <div class="detail-info-item">
+                <span class="detail-info-label">投标人数</span>
+                <span class="detail-info-value" id="taskBids">加载中...</span>
+              </div>
+              <div class="detail-info-item">
+                <span class="detail-info-label">任务状态</span>
+                <span class="detail-info-value" id="taskStatus">加载中...</span>
+              </div>
+              <div class="detail-info-item">
+                <span class="detail-info-label">预算范围</span>
+                <span class="detail-info-value" id="taskBudget">加载中...</span>
+              </div>
+              <div class="detail-info-item">
+                <span class="detail-info-label">需求类型</span>
+                <span class="detail-info-value" id="taskType">加载中...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 任务描述 -->
+          <div class="detail-section">
+            <h3>任务描述</h3>
+            <div class="detail-description" id="taskDescription">加载中...</div>
+          </div>
+
+          <!-- 任务要求 -->
+          <div class="detail-section">
+            <h3>任务要求</h3>
+            <div class="task-requirements" id="taskRequirements">
+              <ul class="requirements-list">
+                <li>具有相关项目经验</li>
+                <li>能够按时完成任务</li>
+                <li>提供详细的工作方案</li>
+                <li>确保作品质量符合要求</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 工作流程 -->
+          <div class="detail-section">
+            <h3>工作流程</h3>
+            <div class="work-process">
+              <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h4>提交投标</h4>
+                  <p>服务商提交详细的投标方案</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h4>方案审核</h4>
+                  <p>需求方审核投标方案</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h4>确认合作</h4>
+                  <p>双方确认合作细节</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                  <h4>完成交付</h4>
+                  <p>服务商完成任务并交付</p>
+                </div>
+              </div>
+              <div class="process-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                  <h4>验收付款</h4>
+                  <p>需求方验收并支付费用</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 任务标签 -->
+          <div class="detail-section">
+            <h3>相关标签</h3>
+            <div class="detail-tags" id="taskTags">加载中...</div>
+          </div>
+
+          <!-- 相关任务 -->
+          <div class="detail-section">
+            <h3>相关任务</h3>
+            <div class="related-tasks" id="relatedTasks">
+              <div class="related-tasks-placeholder">
+                <p>暂无相关任务推荐</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 操作按钮 -->
+          <div class="action-buttons">
+            <button class="btn btn-primary">立即投标</button>
+            <button class="btn btn-secondary">联系发布者</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+            <p>
+              专业的商单任务平台，连接需求方与服务方，提供优质的服务交易体验。
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>联系方式</h3>
+            <p>邮箱：contact@taskplatform.com</p>
+            <p>电话：400-123-4567</p>
+          </div>
+          <div class="footer-section">
+            <h3>服务支持</h3>
+            <ul>
+              <li><a href="#">帮助中心</a></li>
+              <li><a href="#">交易规则</a></li>
+              <li><a href="#">隐私政策</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 商单任务平台 版权所有</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="loading.js"></script>
+    <script src="task-detail.js"></script>
+  </body>
+</html>

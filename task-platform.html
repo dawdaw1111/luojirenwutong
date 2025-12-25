@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商单任务平台 - 逻纪任务通</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="task-platform.css" />
+  </head>
+  <body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <a href="task-platform.html" class="logo-link">
+              <div class="logo-container">
+                <img src="img/逻纪3.png" alt="逻纪logo" class="logo-img" />
+                <!-- <span class="logo-english">LUOJI</span> -->
+                <span class="logo-separator">|</span>
+                <span class="logo-chinese">逻纪任务通</span>
+              </div>
+            </a>
+          </div>
+          <div class="search-box">
+            <input type="text" id="searchInput" placeholder="搜索任务..." />
+            <button id="searchBtn">搜索</button>
+            <button
+              id="clearSearchBtn"
+              class="clear-search-btn"
+              style="display: none"
+            >
+              ×
+            </button>
+          </div>
+          <nav class="nav">
+            <a href="task-platform.html" class="nav-item">首页</a>
+            <a href="case-study.html" class="nav-item">案例展示</a>
+            <a href="#" class="nav-item">我的任务</a>
+            <a href="login-register.html" class="nav-item">登录</a>
+            <a href="login-register.html" class="nav-item nav-btn">注册</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+      <div class="container">
+        <div class="main-content">
+          <!-- 左侧分类筛选 -->
+          <aside class="sidebar">
+            <div class="sidebar-section">
+              <h3>任务分类</h3>
+              <ul class="category-list" id="categoryList">
+                <li class="category-item active" data-category="all">
+                  全部任务
+                </li>
+                <li class="category-item" data-category="design">设计策划</li>
+                <li class="category-item" data-category="development">
+                  程序开发
+                </li>
+                <li class="category-item" data-category="marketing">
+                  营销推广
+                </li>
+                <li class="category-item" data-category="writing">文案写作</li>
+                <li class="category-item" data-category="video">视频制作</li>
+                <li class="category-item" data-category="other">其他服务</li>
+              </ul>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>热门搜索</h3>
+              <div class="hot-tags">
+                <span class="tag">网站开发</span>
+                <span class="tag">Logo设计</span>
+                <span class="tag">微信小程序</span>
+                <span class="tag">SEO优化</span>
+                <span class="tag">短视频剪辑</span>
+                <span class="tag">产品包装设计</span>
+                <span class="tag">APP开发</span>
+                <span class="tag">品牌策划</span>
+                <span class="tag">UI设计</span>
+                <span class="tag">淘宝装修</span>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>服务保障</h3>
+              <ul class="feature-list">
+                <li class="feature-item">
+                  <span class="feature-icon">✓</span>
+                  <span class="feature-text">资金托管</span>
+                </li>
+                <li class="feature-item">
+                  <span class="feature-icon">✓</span>
+                  <span class="feature-text">专业认证</span>
+                </li>
+                <li class="feature-item">
+                  <span class="feature-icon">✓</span>
+                  <span class="feature-text">7天无理由退款</span>
+                </li>
+                <li class="feature-item">
+                  <span class="feature-icon">✓</span>
+                  <span class="feature-text">24小时客服</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>平台数据</h3>
+              <div class="stats">
+                <div class="stat-item">
+                  <div class="stat-number">12,580</div>
+                  <div class="stat-label">活跃服务商</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number">56,320</div>
+                  <div class="stat-label">完成任务</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-number">98.7%</div>
+                  <div class="stat-label">满意度</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-section">
+              <h3>新手引导</h3>
+              <div class="guide">
+                <a href="#" class="guide-link">如何发布任务</a>
+                <a href="#" class="guide-link">服务商入驻流程</a>
+                <a href="#" class="guide-link">任务交易规则</a>
+              </div>
+            </div>
+
+            <div class="sidebar-section promo-section">
+              <div class="promo-banner">
+                <div class="promo-title">免费接取任务</div>
+                <div class="promo-subtitle">5分钟有求必应</div>
+              </div>
+
+              <div class="broadcast-section">
+                <div class="broadcast-title">任务动态</div>
+                <div class="broadcast-container">
+                  <ul class="broadcast-list" id="broadcastList">
+                    <li class="broadcast-item">
+                      尾号8752的[网站开发]任务已被接取
+                    </li>
+                    <li class="broadcast-item">
+                      尾号3214的[Logo设计]任务已被接取
+                    </li>
+                    <li class="broadcast-item">
+                      尾号5678的[微信小程序]任务已被接取
+                    </li>
+                    <li class="broadcast-item">
+                      尾号9012的[SEO优化]任务已被接取
+                    </li>
+                    <li class="broadcast-item">
+                      尾号4321的[短视频剪辑]任务已被接取
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- 右侧任务列表 -->
+          <section class="task-section">
+            <!-- 排序和筛选 -->
+            <div class="task-header">
+              <div class="task-count" id="taskCount">
+                共 <strong>24</strong> 个任务
+              </div>
+              <div class="sort-options">
+                <select id="sortSelect">
+                  <option value="newest">最新发布</option>
+                  <option value="price-asc">价格从低到高</option>
+                  <option value="price-desc">价格从高到低</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 任务列表 -->
+            <div class="task-list" id="taskList" tabindex="-1">
+              <!-- 任务卡片将通过JavaScript动态生成 -->
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination">
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+              <button class="page-btn">4</button>
+              <button class="page-btn">5</button>
+              <span>...</span>
+              <button class="page-btn">下一页</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- 服务优势通栏模块 -->
+    <section class="service-advantages">
+      <div class="container">
+        <div class="advantages-inner">
+          <div class="advantage-item">
+            <div class="advantage-icon">
+              <div class="icon-text">多</div>
+            </div>
+            <div class="advantage-title">海量人才品类多</div>
+            <div class="advantage-desc">
+              800+种服务品类，700万+专业人才选择多
+            </div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">
+              <div class="icon-text">快</div>
+            </div>
+            <div class="advantage-title">高效服务响应快</div>
+            <div class="advantage-desc">快速响应高效服务，精准解决需求</div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">
+              <div class="icon-text">好</div>
+            </div>
+            <div class="advantage-title">品质保障服务好</div>
+            <div class="advantage-desc">
+              30天服务保障，品质服务好，全程有保障
+            </div>
+          </div>
+          <div class="advantage-item">
+            <div class="advantage-icon">
+              <div class="icon-text">省</div>
+            </div>
+            <div class="advantage-title">平台交易更省心</div>
+            <div class="advantage-desc">
+              资金全程托管，验收后付款，安全又省心
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+            <p>
+              专业的商单任务平台，连接需求方与服务方，提供优质的服务交易体验。
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>联系方式</h3>
+            <p>邮箱：contact@taskplatform.com</p>
+            <p>电话：400-123-4567</p>
+          </div>
+          <div class="footer-section">
+            <h3>服务支持</h3>
+            <ul>
+              <li><a href="#">帮助中心</a></li>
+              <li><a href="#">交易规则</a></li>
+              <li><a href="#">隐私政策</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 商单任务平台 版权所有</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="loading.js"></script>
+    <script src="task-platform.js"></script>
+  </body>
+</html>

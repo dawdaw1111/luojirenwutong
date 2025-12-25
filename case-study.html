@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>案例展示 - 逻纪任务通</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="task-platform.css" />
+    <style>
+      /* 案例展示页面样式 */
+      .case-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .case-header {
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #3498db;
+      }
+
+      .case-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+      }
+
+      .case-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 28px;
+        font-weight: 700;
+        color: #3498db;
+        margin-bottom: 8px;
+      }
+
+      .stat-label {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .case-list {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .case-table-container {
+        height: 500px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .case-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .case-table thead {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .case-table th,
+      .case-table td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      /* 调整各列宽度 */
+      .case-table th:nth-child(1),
+      .case-table td:nth-child(1) {
+        width: 80px;
+        text-align: center;
+      }
+
+      .case-table th:nth-child(2),
+      .case-table td:nth-child(2) {
+        width: 120px;
+      }
+
+      .case-table th:nth-child(3),
+      .case-table td:nth-child(3) {
+        width: 100px;
+      }
+
+      .case-table th:nth-child(4),
+      .case-table td:nth-child(4) {
+        width: 120px;
+      }
+
+      .case-table th:nth-child(5),
+      .case-table td:nth-child(5) {
+        width: 120px;
+      }
+
+      .case-table th:nth-child(6),
+      .case-table td:nth-child(6) {
+        width: 100px;
+      }
+
+      .case-table th:nth-child(7),
+      .case-table td:nth-child(7) {
+        width: 120px;
+      }
+
+      .case-table th {
+        background: #f8f9fa;
+        font-weight: 600;
+        color: #2c3e50;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .case-table tr:hover {
+        background: #f8f9fa;
+      }
+
+      /* 隔行变色效果 */
+      .case-table tbody tr:nth-child(even) {
+        background: #f0f8ff;
+      }
+
+      .case-status {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .status-ongoing {
+        background: #e3f2fd;
+        color: #3498db;
+      }
+
+      .status-completed {
+        background: #e8f5e8;
+        color: #28a745;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+      }
+
+      .error {
+        text-align: center;
+        padding: 40px;
+        color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <a href="task-platform.html" class="logo-link">
+              <div class="logo-container">
+                <img src="img/逻纪3.png" alt="逻纪logo" class="logo-img" />
+                <!-- <span class="logo-english">LUOJI</span> -->
+                <!-- <span class="logo-separator">|</span> -->
+                <span class="logo-chinese">逻纪任务通</span>
+              </div>
+            </a>
+          </div>
+          <div class="search-box" style="display: none">
+            <input type="text" id="searchInput" placeholder="搜索任务..." />
+            <button id="searchBtn">搜索</button>
+            <button
+              id="clearSearchBtn"
+              class="clear-search-btn"
+              style="display: none"
+            >
+              ×
+            </button>
+          </div>
+          <nav class="nav">
+            <a href="task-platform.html" class="nav-item">首页</a>
+            <a href="case-study.html" class="nav-item">案例展示</a>
+            <a href="#" class="nav-item">我的任务</a>
+            <a href="login-register.html" class="nav-item">登录</a>
+            <a href="login-register.html" class="nav-item nav-btn">注册</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+      <div class="case-container">
+        <div class="case-header">
+          <h1 class="case-title">案例展示</h1>
+        </div>
+
+        <div class="case-stats" id="caseStats">
+          <!-- 统计卡片将通过JavaScript生成 -->
+        </div>
+
+        <div class="case-list">
+          <div class="case-table-container" id="caseTableContainer">
+            <table class="case-table" id="caseTable">
+              <thead>
+                <tr>
+                  <th>序号</th>
+                  <th>接单类型</th>
+                  <th>学员姓名</th>
+                  <th>接单时间</th>
+                  <th>接单结果</th>
+                  <th>金额(元)</th>
+                  <th>辅导老师</th>
+                </tr>
+              </thead>
+              <tbody id="caseTableBody">
+                <!-- 案例数据将通过JavaScript生成 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+            <p>
+              专业的商单任务平台，连接需求方与服务方，提供优质的服务交易体验。
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>联系方式</h3>
+            <p>邮箱：contact@taskplatform.com</p>
+            <p>电话：400-123-4567</p>
+          </div>
+          <div class="footer-section">
+            <h3>服务支持</h3>
+            <ul>
+              <li><a href="#">帮助中心</a></li>
+              <li><a href="#">交易规则</a></li>
+              <li><a href="#">隐私政策</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 商单任务平台 版权所有</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // 案例展示页面应用
+      class CaseStudyPage {
+        constructor() {
+          this.cases = [];
+          this.isContentCloned = false;
+          this.scrollTimer = null;
+          this.pauseScroll = null;
+          this.resumeScroll = null;
+          this.init();
+        }
+
+        init() {
+          // 从CSV文件加载所有案例数据
+          this.loadAllCases();
+        }
+
+        // 从CSV文件加载所有案例数据
+        loadAllCases() {
+          this.showLoading();
+
+          fetch("data/接单结果统计表.csv")
+            .then((response) => response.text())
+            .then((csvText) => {
+              this.cases = this.parseCSV(csvText);
+              this.render();
+            })
+            .catch((error) => {
+              console.error("读取CSV文件失败:", error);
+              this.showError("加载案例数据失败");
+            });
+        }
+
+        // 解析CSV文本
+        parseCSV(csvText) {
+          const lines = csvText.trim().split("\n");
+          const cases = [];
+
+          for (let i = 1; i < lines.length; i++) {
+            const values = lines[i].split(",");
+
+            // 跳过空行
+            if (values.length < 8 || !values[0] || values[0] === "") {
+              continue;
+            }
+
+            const caseItem = {
+              id: parseInt(values[0]),
+              type: values[1],
+              student: values[2],
+              time: values[3],
+              status: values[4],
+              price: parseFloat(values[5]) || 0,
+              teacher: values[6],
+              screenshot: values[7],
+            };
+
+            cases.push(caseItem);
+          }
+
+          return cases;
+        }
+
+        // 获取状态名称
+        getStatusName(status) {
+          return status || "未知状态";
+        }
+
+        // 处理学员姓名，只显示姓+同学
+        formatStudentName(name) {
+          if (!name) return "-";
+
+          // 从姓名中提取真实姓名（处理格式：学号_真实姓名）
+          let realName = name;
+          const underscoreIndex = name.indexOf("_");
+          if (underscoreIndex !== -1) {
+            realName = name.substring(underscoreIndex + 1);
+          }
+
+          // 提取姓氏（处理可能的多学员情况，如"张三 李四"）
+          const surname = realName.charAt(0);
+          return `${surname}同学`;
+        }
+
+        // 渲染页面
+        render() {
+          this.renderStats();
+          this.renderCaseTable();
+        }
+
+        // 渲染统计卡片
+        renderStats() {
+          const statsContainer = document.getElementById("caseStats");
+
+          const totalCases = this.cases.length;
+          const completedCases = this.cases.filter(
+            (caseItem) => caseItem.status === "完成"
+          ).length;
+          const totalAmount = Math.round(
+            this.cases.reduce((sum, caseItem) => sum + caseItem.price, 0)
+          );
+          const avgPrice =
+            totalCases > 0 ? Math.round(totalAmount / totalCases) : 0;
+
+          statsContainer.innerHTML = `
+            <div class="stat-card">
+              <div class="stat-number">${totalCases}</div>
+              <div class="stat-label">总案例数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">${completedCases}</div>
+              <div class="stat-label">已完成</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">${totalAmount}元</div>
+              <div class="stat-label">总金额</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">${avgPrice}元</div>
+              <div class="stat-label">平均价格</div>
+            </div>
+          `;
+        }
+
+        // 渲染案例表格
+        renderCaseTable() {
+          const tableBody = document.getElementById("caseTableBody");
+
+          if (this.cases.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="7" class="loading">暂无案例数据</td></tr>`;
+            return;
+          }
+
+          const caseRows = this.cases
+            .map(
+              (caseItem) => `
+            <tr>
+              <td>${caseItem.id}</td>
+              <td>${caseItem.type}</td>
+              <td>${this.formatStudentName(caseItem.student)}</td>
+              <td>${caseItem.time}</td>
+              <td><span class="case-status status-${caseItem.status.toLowerCase()}">${this.getStatusName(
+                caseItem.status
+              )}</span></td>
+              <td>${caseItem.price}元</td>
+              <td>${caseItem.teacher}</td>
+            </tr>
+          `
+            )
+            .join("");
+
+          tableBody.innerHTML = caseRows;
+
+          // 实现无缝滚动
+          this.initSeamlessScroll();
+        }
+
+        // 初始化无缝滚动
+        initSeamlessScroll() {
+          const container = document.getElementById("caseTableContainer");
+          const tableBody = document.getElementById("caseTableBody");
+
+          // 只在第一次初始化时克隆表格内容
+          if (!this.isContentCloned) {
+            // 克隆原始表格内容，用于无缝滚动
+            const originalRows = tableBody.innerHTML;
+            tableBody.innerHTML += originalRows;
+            this.isContentCloned = true;
+          }
+
+          let scrollPosition = container.scrollTop || 0;
+          const scrollSpeed = 1;
+          const scrollInterval = 50;
+
+          // 清除之前的定时器
+          if (this.scrollTimer) {
+            clearInterval(this.scrollTimer);
+            this.scrollTimer = null;
+          }
+
+          // 开始滚动
+          this.scrollTimer = setInterval(() => {
+            scrollPosition++;
+            container.scrollTop = scrollPosition;
+
+            // 当滚动到原始表格末尾时，重置滚动位置
+            if (scrollPosition >= container.scrollHeight / 2) {
+              scrollPosition = 0;
+              container.scrollTop = 0;
+            }
+          }, scrollInterval);
+
+          // 移除之前的事件监听器，避免重复绑定
+          container.removeEventListener("mouseenter", this.pauseScroll);
+          container.removeEventListener("mouseleave", this.resumeScroll);
+
+          // 保存当前实例，用于事件监听器
+          const self = this;
+
+          // 鼠标悬停时暂停滚动
+          this.pauseScroll = function () {
+            if (self.scrollTimer) {
+              clearInterval(self.scrollTimer);
+              self.scrollTimer = null;
+            }
+          };
+
+          // 鼠标离开时恢复滚动
+          this.resumeScroll = function () {
+            if (!self.scrollTimer) {
+              let scrollPosition = container.scrollTop || 0;
+              self.scrollTimer = setInterval(() => {
+                scrollPosition++;
+                container.scrollTop = scrollPosition;
+
+                // 当滚动到原始表格末尾时，重置滚动位置
+                if (scrollPosition >= container.scrollHeight / 2) {
+                  scrollPosition = 0;
+                  container.scrollTop = 0;
+                }
+              }, scrollInterval);
+            }
+          };
+
+          // 添加事件监听器
+          container.addEventListener("mouseenter", this.pauseScroll);
+          container.addEventListener("mouseleave", this.resumeScroll);
+        }
+
+        // 显示加载状态
+        showLoading() {
+          const tableBody = document.getElementById("caseTableBody");
+          tableBody.innerHTML = `<tr><td colspan="7" class="loading">加载中...</td></tr>`;
+        }
+
+        // 显示错误信息
+        showError(message) {
+          const tableBody = document.getElementById("caseTableBody");
+          tableBody.innerHTML = `<tr><td colspan="7" class="error">${message}</td></tr>`;
+        }
+      }
+
+      // 初始化案例展示页面
+      document.addEventListener("DOMContentLoaded", () => {
+        new CaseStudyPage();
+      });
+    </script>
+  </body>
+</html>

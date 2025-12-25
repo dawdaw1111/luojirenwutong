@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管理员页面 - 逻纪任务通</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="task-platform.css" />
+    <style>
+      /* 管理员页面样式 */
+      .admin-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid #3498db;
+      }
+
+      .admin-title {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin: 0;
+      }
+
+      .logout-btn {
+        padding: 8px 16px;
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .logout-btn:hover {
+        background: #c82333;
+        transform: translateY(-1px);
+      }
+
+      .task-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 28px;
+        font-weight: 700;
+        color: #3498db;
+        margin-bottom: 8px;
+      }
+
+      .stat-label {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .admin-task-list {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .task-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .task-table th,
+      .task-table td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .task-table th {
+        background: #f8f9fa;
+        font-weight: 600;
+        color: #2c3e50;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .task-table tr:hover {
+        background: #f8f9fa;
+      }
+
+      .task-status {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .status-ongoing {
+        background: #e3f2fd;
+        color: #3498db;
+      }
+
+      .status-completed {
+        background: #e8f5e8;
+        color: #28a745;
+      }
+
+      .loading {
+        text-align: center;
+        padding: 40px;
+        color: #666;
+      }
+
+      .error {
+        text-align: center;
+        padding: 40px;
+        color: #dc3545;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <a href="task-platform.html" class="logo-link">
+              <div class="logo-container">
+                <img src="img/逻纪3.png" alt="逻纪logo" class="logo-img" />
+                <!-- <span class="logo-english">LUOJI</span> -->
+                <!-- <span class="logo-separator">|</span> -->
+                <span class="logo-chinese">逻纪任务通</span>
+              </div>
+            </a>
+          </div>
+          <div class="search-box" style="display: none">
+            <input type="text" id="searchInput" placeholder="搜索任务..." />
+            <button id="searchBtn">搜索</button>
+            <button
+              id="clearSearchBtn"
+              class="clear-search-btn"
+              style="display: none"
+            >
+              ×
+            </button>
+          </div>
+          <nav class="nav">
+            <a href="task-platform.html" class="nav-item">首页</a>
+            <a href="admin.html" class="nav-item nav-btn">管理员</a>
+            <a href="#" id="logoutBtn" class="nav-item">退出登录</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+      <div class="admin-container">
+        <div class="admin-header">
+          <h1 class="admin-title">任务管理看板</h1>
+          <button class="logout-btn" id="logoutBtn">退出登录</button>
+        </div>
+
+        <div class="task-stats" id="taskStats">
+          <!-- 统计卡片将通过JavaScript生成 -->
+        </div>
+
+        <div class="admin-task-list">
+          <table class="task-table" id="taskTable">
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>接单类型</th>
+                <th>学员姓名</th>
+                <th>接单时间</th>
+                <th>接单结果</th>
+                <th>金额(元)</th>
+                <th>辅导老师</th>
+                <th>截图</th>
+              </tr>
+            </thead>
+            <tbody id="taskTableBody">
+              <!-- 任务数据将通过JavaScript生成 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+            <p>
+              专业的商单任务平台，连接需求方与服务方，提供优质的服务交易体验。
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>联系方式</h3>
+            <p>邮箱：contact@taskplatform.com</p>
+            <p>电话：400-123-4567</p>
+          </div>
+          <div class="footer-section">
+            <h3>服务支持</h3>
+            <ul>
+              <li><a href="#">帮助中心</a></li>
+              <li><a href="#">交易规则</a></li>
+              <li><a href="#">隐私政策</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 商单任务平台 版权所有</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="loading.js"></script>
+    <script>
+      // 管理员页面应用
+      class AdminPage {
+        constructor() {
+          this.tasks = [];
+          this.init();
+        }
+
+        init() {
+          // 检查登录状态
+          this.checkLoginStatus();
+
+          // 绑定退出登录事件
+          this.bindLogoutEvent();
+
+          // 从CSV文件加载所有任务数据
+          this.loadAllTasks();
+        }
+
+        // 检查登录状态
+        checkLoginStatus() {
+          // 简单的登录状态检查，实际项目中应该使用更安全的方式
+          const isLoggedIn = localStorage.getItem("isLoggedIn");
+          if (!isLoggedIn) {
+            // 如果未登录，跳转到登录页面
+            window.location.href = "login-register.html";
+            return;
+          }
+        }
+
+        // 绑定退出登录事件
+        bindLogoutEvent() {
+          const logoutBtns = document.querySelectorAll("#logoutBtn");
+          logoutBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              this.logout();
+            });
+          });
+        }
+
+        // 退出登录
+        logout() {
+          // 清除登录状态
+          localStorage.removeItem("isLoggedIn");
+          localStorage.removeItem("currentUser");
+
+          // 跳转到登录页面
+          window.location.href = "login-register.html";
+        }
+
+        // 从CSV文件加载所有任务数据
+        loadAllTasks() {
+          this.showLoading();
+
+          fetch("data/接单结果统计表.csv")
+            .then((response) => response.text())
+            .then((csvText) => {
+              this.tasks = this.parseCSV(csvText);
+              this.render();
+            })
+            .catch((error) => {
+              console.error("读取CSV文件失败:", error);
+              this.showError("加载任务数据失败");
+            });
+        }
+
+        // 解析CSV文本
+        parseCSV(csvText) {
+          const lines = csvText.trim().split("\n");
+          const tasks = [];
+
+          for (let i = 1; i < lines.length; i++) {
+            const values = lines[i].split(",");
+
+            // 跳过空行
+            if (values.length < 8 || !values[0] || values[0] === "") {
+              continue;
+            }
+
+            const task = {
+              id: parseInt(values[0]),
+              type: values[1],
+              student: values[2],
+              time: values[3],
+              status: values[4],
+              price: parseFloat(values[5]) || 0,
+              teacher: values[6],
+              screenshot: values[7],
+            };
+
+            tasks.push(task);
+          }
+
+          return tasks;
+        }
+
+        // 获取状态名称
+        getStatusName(status) {
+          return status || "未知状态";
+        }
+
+        // 渲染页面
+        render() {
+          this.renderStats();
+          this.renderTaskTable();
+        }
+
+        // 渲染统计卡片
+        renderStats() {
+          const statsContainer = document.getElementById("taskStats");
+
+          const totalTasks = this.tasks.length;
+          const completedTasks = this.tasks.filter(
+            (task) => task.status === "完成"
+          ).length;
+          const totalAmount = Math.round(
+            this.tasks.reduce((sum, task) => sum + task.price, 0)
+          );
+          const avgPrice =
+            totalTasks > 0 ? Math.round(totalAmount / totalTasks) : 0;
+
+          statsContainer.innerHTML = `
+            <div class="stat-card">
+              <div class="stat-number">${totalTasks}</div>
+              <div class="stat-label">总任务数</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">${completedTasks}</div>
+              <div class="stat-label">已完成</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">${totalAmount}元</div>
+              <div class="stat-label">总金额</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number">${avgPrice}元</div>
+              <div class="stat-label">平均价格</div>
+            </div>
+          `;
+        }
+
+        // 渲染任务表格
+        renderTaskTable() {
+          const tableBody = document.getElementById("taskTableBody");
+
+          if (this.tasks.length === 0) {
+            tableBody.innerHTML = `<tr><td colspan="8" class="loading">暂无任务数据</td></tr>`;
+            return;
+          }
+
+          const taskRows = this.tasks
+            .map(
+              (task) => `
+            <tr>
+              <td>${task.id}</td>
+              <td>${task.type}</td>
+              <td>${task.student}</td>
+              <td>${task.time}</td>
+              <td><span class="task-status status-${task.status.toLowerCase()}">${this.getStatusName(
+                task.status
+              )}</span></td>
+              <td>${task.price}元</td>
+              <td>${task.teacher}</td>
+              <td>${task.screenshot || "-"}</td>
+            </tr>
+          `
+            )
+            .join("");
+
+          tableBody.innerHTML = taskRows;
+        }
+
+        // 显示加载状态
+        showLoading() {
+          const tableBody = document.getElementById("taskTableBody");
+          tableBody.innerHTML = `<tr><td colspan="7" class="loading">加载中...</td></tr>`;
+        }
+
+        // 显示错误信息
+        showError(message) {
+          const tableBody = document.getElementById("taskTableBody");
+          tableBody.innerHTML = `<tr><td colspan="7" class="error">${message}</td></tr>`;
+        }
+      }
+
+      // 初始化管理员页面
+      document.addEventListener("DOMContentLoaded", () => {
+        new AdminPage();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录注册 - 逻纪任务通</title>
+    <link rel="icon" href="img/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="task-platform.css" />
+    <style>
+      /* 登录注册页面样式 */
+      body {
+        background: #f8f9fa;
+      }
+
+      .auth-container {
+        max-width: 500px;
+        margin: 60px auto;
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+      }
+
+      .auth-header {
+        background: #007bff;
+        color: white;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .auth-header h1 {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .auth-tabs {
+        display: flex;
+        background: #f0f0f0;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .auth-tab {
+        flex: 1;
+        padding: 16px;
+        text-align: center;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 500;
+        color: #666;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+      }
+
+      .auth-tab.active {
+        background: white;
+        color: #007bff;
+        border-bottom-color: #007bff;
+      }
+
+      .auth-tab:hover {
+        background: #e9ecef;
+      }
+
+      .auth-content {
+        padding: 32px;
+      }
+
+      .auth-form {
+        display: none;
+      }
+
+      .auth-form.active {
+        display: block;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 8px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        font-size: 16px;
+        transition: all 0.2s;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+      }
+
+      .form-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .form-checkbox input {
+        width: auto;
+        margin: 0;
+      }
+
+      .form-checkbox label {
+        font-size: 14px;
+        color: #666;
+        cursor: pointer;
+      }
+
+      .auth-btn {
+        width: 100%;
+        padding: 12px;
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .auth-btn:hover {
+        background: #0056b3;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+      }
+
+      .auth-btn:active {
+        transform: translateY(0);
+      }
+
+      .auth-divider {
+        text-align: center;
+        margin: 24px 0;
+        position: relative;
+      }
+
+      .auth-divider::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: #e0e0e0;
+      }
+
+      .auth-divider span {
+        background: white;
+        padding: 0 16px;
+        position: relative;
+        color: #666;
+        font-size: 14px;
+      }
+
+      .social-login {
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-btn {
+        flex: 1;
+        padding: 12px;
+        border: 1px solid #e0e0e0;
+        background: white;
+        border-radius: 4px;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .social-btn:hover {
+        border-color: #007bff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .social-btn i {
+        font-size: 18px;
+      }
+
+      .auth-footer {
+        text-align: center;
+        padding: 20px;
+        background: #f8f9fa;
+        border-top: 1px solid #e0e0e0;
+      }
+
+      .auth-footer p {
+        margin: 0;
+        color: #666;
+        font-size: 14px;
+      }
+
+      .auth-footer a {
+        color: #007bff;
+        text-decoration: none;
+      }
+
+      .auth-footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* 错误信息样式 */
+      .error-message {
+        color: #dc3545;
+        font-size: 14px;
+        margin-top: 4px;
+        display: none;
+      }
+
+      .error-message.show {
+        display: block;
+      }
+
+      /* 响应式设计 */
+      @media (max-width: 576px) {
+        .auth-container {
+          margin: 20px;
+          margin-top: 40px;
+        }
+
+        .auth-content {
+          padding: 20px;
+        }
+
+        .social-login {
+          flex-direction: column;
+        }
+      }
+
+      /* 自定义弹窗样式 */
+      .custom-alert {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+      }
+
+      .custom-alert-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(2px);
+      }
+
+      .custom-alert-content {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+        width: 90%;
+        max-width: 400px;
+        overflow: hidden;
+        position: relative;
+        z-index: 1;
+        animation: slideIn 0.3s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .custom-alert-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+      }
+
+      .custom-alert-header h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #343a40;
+      }
+
+      .custom-alert-close {
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: #6c757d;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        transition: all 0.2s;
+      }
+
+      .custom-alert-close:hover {
+        background: #e9ecef;
+        color: #495057;
+      }
+
+      .custom-alert-body {
+        padding: 24px 20px;
+        text-align: center;
+      }
+
+      .custom-alert-body p {
+        margin: 0;
+        font-size: 16px;
+        color: #495057;
+        line-height: 1.5;
+      }
+
+      .custom-alert-footer {
+        display: flex;
+        justify-content: center;
+        padding: 16px 20px;
+        background: #f8f9fa;
+        border-top: 1px solid #e9ecef;
+      }
+
+      .custom-alert-btn {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .custom-alert-btn:hover {
+        background: #0056b3;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 123, 255, 0.25);
+      }
+
+      .custom-alert-btn:active {
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 顶部导航栏 -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <a href="task-platform.html" class="logo-link">
+              <div class="logo-container">
+                <img src="img/逻纪3.png" alt="逻纪logo" class="logo-img" />
+                <!-- <span class="logo-english">LUOJI</span> -->
+                <!-- <span class="logo-separator">|</span> -->
+                <span class="logo-chinese">逻纪任务通</span>
+              </div>
+            </a>
+          </div>
+          <div class="search-box" style="display: none">
+            <input type="text" id="searchInput" placeholder="搜索任务..." />
+            <button id="searchBtn">搜索</button>
+            <button
+              id="clearSearchBtn"
+              class="clear-search-btn"
+              style="display: none"
+            >
+              ×
+            </button>
+          </div>
+          <nav class="nav">
+            <a href="task-platform.html" class="nav-item">首页</a>
+            <a href="case-study.html" class="nav-item">案例展示</a>
+            <a href="#" class="nav-item">我的任务</a>
+            <a href="login-register.html" class="nav-item nav-btn">登录/注册</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+      <div class="auth-container">
+        <div class="auth-header">
+          <h1>欢迎来到逻纪任务通</h1>
+        </div>
+
+        <div class="auth-tabs">
+          <div class="auth-tab active" data-tab="login">登录</div>
+          <div class="auth-tab" data-tab="register">注册</div>
+        </div>
+
+        <div class="auth-content">
+          <!-- 登录表单 -->
+          <form class="auth-form active" id="loginForm">
+            <div class="form-group">
+              <label class="form-label" for="loginUsername">用户名/邮箱</label>
+              <input
+                type="text"
+                id="loginUsername"
+                class="form-input"
+                placeholder="请输入用户名或邮箱"
+                required
+              />
+              <div class="error-message" id="loginUsernameError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="loginPassword">密码</label>
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-input"
+                placeholder="请输入密码"
+                required
+              />
+              <div class="error-message" id="loginPasswordError"></div>
+            </div>
+
+            <div class="form-checkbox">
+              <input type="checkbox" id="rememberMe" />
+              <label for="rememberMe">记住我</label>
+            </div>
+
+            <button type="submit" class="auth-btn">登录</button>
+
+            <div class="auth-divider"><span>或</span></div>
+
+            <div class="social-login">
+              <button type="button" class="social-btn">
+                <i class="icon-wechat">📱</i> 微信登录
+              </button>
+              <button type="button" class="social-btn">
+                <i class="icon-qq">🐧</i> QQ登录
+              </button>
+            </div>
+          </form>
+
+          <!-- 注册表单 -->
+          <form class="auth-form" id="registerForm">
+            <div class="form-group">
+              <label class="form-label" for="registerUsername">用户名</label>
+              <input
+                type="text"
+                id="registerUsername"
+                class="form-input"
+                placeholder="请输入用户名"
+                required
+              />
+              <div class="error-message" id="registerUsernameError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="registerEmail">邮箱</label>
+              <input
+                type="email"
+                id="registerEmail"
+                class="form-input"
+                placeholder="请输入邮箱"
+                required
+              />
+              <div class="error-message" id="registerEmailError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="registerPassword">密码</label>
+              <input
+                type="password"
+                id="registerPassword"
+                class="form-input"
+                placeholder="请输入密码（不少于6位）"
+                required
+              />
+              <div class="error-message" id="registerPasswordError"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword">确认密码</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                class="form-input"
+                placeholder="请再次输入密码"
+                required
+              />
+              <div class="error-message" id="confirmPasswordError"></div>
+            </div>
+
+            <div class="form-checkbox">
+              <input type="checkbox" id="agreeTerms" required />
+              <label for="agreeTerms"
+                >我已阅读并同意<a href="#">《用户协议》</a>和<a href="#"
+                  >《隐私政策》</a
+                ></label
+              >
+            </div>
+
+            <button type="submit" class="auth-btn">注册</button>
+
+            <div class="auth-divider"><span>或</span></div>
+
+            <div class="social-login">
+              <button type="button" class="social-btn">
+                <i class="icon-wechat">📱</i> 微信注册
+              </button>
+              <button type="button" class="social-btn">
+                <i class="icon-qq">🐧</i> QQ注册
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="auth-footer">
+          <p>还没有账号？<a href="#" id="switchToRegister">立即注册</a></p>
+        </div>
+      </div>
+    </main>
+
+    <!-- 自定义弹窗 -->
+    <div id="customAlert" class="custom-alert" style="display: none">
+      <div class="custom-alert-overlay"></div>
+      <div class="custom-alert-content">
+        <div class="custom-alert-header">
+          <h3>登录成功</h3>
+          <button class="custom-alert-close" onclick="closeCustomAlert()">
+            ×
+          </button>
+        </div>
+        <div class="custom-alert-body">
+          <p>欢迎进入管理员页面！</p>
+        </div>
+        <div class="custom-alert-footer">
+          <button class="custom-alert-btn" onclick="closeCustomAlert()">
+            确定
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>关于我们</h3>
+            <p>
+              专业的商单任务平台，连接需求方与服务方，提供优质的服务交易体验。
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>联系方式</h3>
+            <p>邮箱：contact@taskplatform.com</p>
+            <p>电话：400-123-4567</p>
+          </div>
+          <div class="footer-section">
+            <h3>服务支持</h3>
+            <ul>
+              <li><a href="#">帮助中心</a></li>
+              <li><a href="#">交易规则</a></li>
+              <li><a href="#">隐私政策</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 商单任务平台 版权所有</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 引入密码文件 -->
+    <script src="password.js"></script>
+    <script src="loading.js"></script>
+    <!-- JavaScript -->
+    <script>
+      // 自定义弹窗函数
+      function showCustomAlert(title, message, onClose) {
+        const alertElement = document.getElementById("customAlert");
+        const alertTitle = alertElement.querySelector(
+          ".custom-alert-header h3"
+        );
+        const alertMessage = alertElement.querySelector(".custom-alert-body p");
+
+        // 设置弹窗内容
+        alertTitle.textContent = title;
+        alertMessage.textContent = message;
+
+        // 显示弹窗
+        alertElement.style.display = "flex";
+
+        // 保存关闭回调
+        window.customAlertOnClose = onClose;
+      }
+
+      function closeCustomAlert() {
+        const alertElement = document.getElementById("customAlert");
+        alertElement.style.display = "none";
+
+        // 执行关闭回调
+        if (window.customAlertOnClose) {
+          window.customAlertOnClose();
+          window.customAlertOnClose = null;
+        }
+      }
+
+      // 登录注册页面交互
+      document.addEventListener("DOMContentLoaded", function () {
+        // 获取DOM元素
+        const loginTab = document.querySelector('[data-tab="login"]');
+        const registerTab = document.querySelector('[data-tab="register"]');
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+        const switchToRegister = document.getElementById("switchToRegister");
+
+        // 切换到登录表单
+        function switchToLogin() {
+          loginTab.classList.add("active");
+          registerTab.classList.remove("active");
+          loginForm.classList.add("active");
+          registerForm.classList.remove("active");
+        }
+
+        // 切换到注册表单
+        function switchToRegisterForm() {
+          registerTab.classList.add("active");
+          loginTab.classList.remove("active");
+          registerForm.classList.add("active");
+          loginForm.classList.remove("active");
+        }
+
+        // 选项卡切换事件
+        loginTab.addEventListener("click", switchToLogin);
+        registerTab.addEventListener("click", switchToRegisterForm);
+        switchToRegister.addEventListener("click", switchToRegisterForm);
+
+        // 登录表单提交事件
+        loginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // 获取表单数据
+          const username = document
+            .getElementById("loginUsername")
+            .value.trim();
+          const password = document.getElementById("loginPassword").value;
+
+          // 简单表单验证
+          let isValid = true;
+
+          if (!username) {
+            showError("loginUsernameError", "请输入用户名或邮箱");
+            isValid = false;
+          } else {
+            hideError("loginUsernameError");
+          }
+
+          if (!password) {
+            showError("loginPasswordError", "请输入密码");
+            isValid = false;
+          } else {
+            hideError("loginPasswordError");
+          }
+
+          if (isValid) {
+            // 使用password.js中定义的全局users对象进行验证
+            if (
+              typeof users !== "undefined" &&
+              users[username] &&
+              users[username] === password
+            ) {
+              // 保存登录状态
+              localStorage.setItem("isLoggedIn", "true");
+              localStorage.setItem("currentUser", username);
+
+              // 显示自定义弹窗，点击确定后跳转到管理员页面
+              showCustomAlert("登录成功", "欢迎进入管理员页面！", function () {
+                window.location.href = "admin.html";
+              });
+            } else {
+              // 显示自定义错误弹窗
+              showCustomAlert("登录失败", "用户名或密码错误！");
+            }
+          }
+        });
+
+        // 注册表单提交事件
+        registerForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          // 显示自定义提示弹窗
+          showCustomAlert(
+            "注册提示",
+            "当前版本不支持自助注册，请联系管理员添加账户！\n\n测试账号：\n用户名：admin，密码：admin123\n用户名：test，密码：test123",
+            function () {
+              switchToLogin();
+            }
+          );
+        });
+
+        // 显示错误信息
+        function showError(elementId, message) {
+          const errorElement = document.getElementById(elementId);
+          errorElement.textContent = message;
+          errorElement.classList.add("show");
+        }
+
+        // 隐藏错误信息
+        function hideError(elementId) {
+          const errorElement = document.getElementById(elementId);
+          errorElement.classList.remove("show");
+        }
+
+        // 验证邮箱格式
+        function isValidEmail(email) {
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          return emailRegex.test(email);
+        }
+
+        // 社交登录按钮点击事件
+        const socialBtns = document.querySelectorAll(".social-btn");
+        socialBtns.forEach((btn) => {
+          btn.addEventListener("click", function () {
+            showCustomAlert("提示", this.textContent.trim() + " 功能尚未实现");
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
